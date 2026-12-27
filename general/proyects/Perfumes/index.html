@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Colección de Perfumes</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f4f2;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            font-size: 2vh;
+            margin: 0;
+        }
+
+        .container {
+            text-align: center;
+            margin-top: 4vh;
+            width: 42vh;
+        }
+
+        .perfume-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .image-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .image-section img {
+            max-width: 250px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        button {
+            background: #4a4a4a;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #d4a373;
+        }
+
+        .info-section {
+            text-align: left;
+            line-height: 1.2;
+            min-height: 250px;
+        }
+
+        h2 { 
+            color: #d4a373; 
+            border-bottom: 2px solid #f0e4d7;
+            padding-bottom: 5px; 
+        }
+        @media screen and (max-width: 500px) {
+            body {
+                font-size: 2vh;
+            }
+            .container {
+                width: 100%;
+            }
+            img{
+                width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>✨ Perfumeria</h1>
+        
+        <div class="perfume-card">
+            <div class="image-section">
+                <button id="prevBtn">❮</button>
+                <img src="" id="perfumeImg" alt="Cargando...">
+                <button id="nextBtn">❯</button>
+            </div>
+
+            <div class="info-section">
+
+                <h2 id="nombre">Nombre del Perfume</h2>
+                <p><strong>¿Lo compraría de nuevo?:</strong> <span id="recompra"></span></p>
+                <p><strong>Clima ideal:</strong> <span id="clima"></span></p>
+                <p><strong>¿Dónde lo compré?:</strong> <span id="tienda"></span></p>
+                <p><strong>Reseña:</strong> <span id="resena"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Aquí agregas tus perfumes
+const misPerfumes = [
+    {
+        nombre: "Stronger With You Intensely",
+        imagen: "img/box6/2.png", // Ruta de tu imagen
+        recompra: "Sí, es mi favorito",
+        clima: "Frío / Invierno",
+        tienda: "Sephora",
+        resena: "Dura muchísimo y proyecta excelente. Huele a canela y vainilla ahumada."
+    },
+    {
+        nombre: "Acqua di Gio Profondo",
+        imagen: "img/box6/3.png",
+        recompra: "No, prefiero el original",
+        clima: "Caluroso / Verano",
+        tienda: "Duty Free Aeropuerto",
+        resena: "Es rico pero en mi piel no dura más de 3 horas."
+    }
+];
+
+let index = 0;
+
+// Elementos del DOM
+const imgEl = document.getElementById("perfumeImg");
+const nombreEl = document.getElementById("nombre");
+const recompraEl = document.getElementById("recompra");
+const climaEl = document.getElementById("clima");
+const tiendaEl = document.getElementById("tienda");
+const resenaEl = document.getElementById("resena");
+
+function actualizarPerfume() {
+    const p = misPerfumes[index];
+    imgEl.src = p.imagen;
+    nombreEl.innerText = p.nombre;
+    recompraEl.innerText = p.recompra;
+    climaEl.innerText = p.clima;
+    tiendaEl.innerText = p.tienda;
+    resenaEl.innerText = p.resena;
+}
+
+// Botones
+document.getElementById("nextBtn").addEventListener("click", () => {
+    index = (index + 1) % misPerfumes.length;
+    actualizarPerfume();
+});
+
+document.getElementById("prevBtn").addEventListener("click", () => {
+    index = (index - 1 + misPerfumes.length) % misPerfumes.length;
+    actualizarPerfume();
+});
+
+// Carga inicial
+actualizarPerfume();
+    </script>
+
+    <p hidden>
+        
+versage_eros
+
+    kaiak
+    liviana poca duracion NO, tendria que usar medio tarro para que dure un poco mas
+
+oud vanille
+    aromatico medical NO, larga duracion
+
+Versage eros
+    rico muchas particulas aroma dulce agradable
+
+Foco
+    poca duracion aroma neutro NO
+
+Mistic star
+    rosas vainilla W NO
+
+Malbec Magnetic
+    frutal dulce agradable buena duracion SI
+
+Magnat
+    fresco citrico buena duracion SI
+
+
+
+
+
+    Perfumes
+
+    https://www.oboticario.com.co/products/malbec-edt-magnetic-100ml-exp?variant=50213732483288
+    https://www.oboticario.com.co/products/quasar-edt-rush-100ml-exp?_pos=1&_sid=0dd98e2bb&_ss=r
+    https://www.oboticario.com.co/products/malbec-edt-absoluto-100ml-v3?_pos=1&_psq=Malbec+Absoluto&_ss=e&_v=1.0
+    https://www.oboticario.com.co/products/boticoll-styletto-edt-100ml
+    https://www.oboticario.com.co/products/malbec-edt-x-100ml-exp?_pos=1&_sid=393da717d&_ss=r
+    https://www.oboticario.com.co/products/quasar-edt-ice-100ml-exp-1
+    https://www.oboticario.com.co/products/malbec-edt-club-100ml
+    https://www.oboticario.com.co/products/malbec-edt-bleu-100ml-exp-1?variant=Default+Title
+
+-----------------------------------------
+    perfumes:
+        ohm
+        aventure yellow
+
+https://www.miniso.co/locion-para-hombre-black-code/p
+
+https://www.yanbal.com/co/olgaluciasanchez/my-account/wishlist
+
+https://esika.tiendabelcorp.com.co/magnat-perfume-de-hombre-90-ml/p
+
+https://lbel.tiendabelcorp.com.co/liasson-perfume-de-mujer-larga-duracion-50-ml/p
+
+
+perfumes
+
+    guess gold woman
+        agua fesca de adolfo dominges
+
+    rave now hombre y mujer
+    haramain amber oud gold edition
+    eclaire - lattafa
+    yara - lattafa
+
+    mayar? - lattafa
+
+mujer:
+    miss dior - absolutely blooming
+    luxury rouge - riffs
+    hindu kush - mancera eau parfum
+    samsara - guerlain eau parfum
+    si giorgio armani eau parfum
+    instant crush - mancera eau parfum
+    la nuit tresor - lancome eau parfum - hechizante
+
+    velvet rose oud - jo malone
+
+    insolence guerlain eau parfum
+    elie saab le parfum intense
+    dior addict 2014 eau parfum
+    quizas quizas loewe eau parfum - caja azul
+    magnolia sensuel eau parfum
+
+
+https://disfragancias.com/products/paco-rabanne-one-million-gold
+https://disfragancias.com/products/versace-eros-parfum?pr_prod_strat=e5_desc&pr_rec_id=e42356d81&pr_rec_pid=8828496773427&pr_ref_pid=9562322272563&pr_seq=uniform
+https://disfragancias.com/collections/arabe-masculino/products/lattafa-eclaire?usf_sort=bestselling
+https://disfragancias.com/products/lattafa-yara?variant=47648860602675
+https://disfragancias.com/products/armani-acqua-di-gio-parfum
+https://disfragancias.com/products/al-haramain-amber-oud-gold-edition-extreme-100-ml
+https://disfragancias.com/products/lattafa-rave-now-woman
+https://disfragancias.com/products/lattafa-rave-now-edp-100-ml
+https://disfragancias.com/products/lancome-la-nuit-tresor-100-ml
+https://disfragancias.com/products/lancome-la-nuit-tresor-100-ml?variant=49171044991283
+
+https://disfragancias.com/products/al-haramain-aqua-dubai?variant=50005834236211
+https://disfragancias.com/products/nautica-voyage?variant=47667072041267
+https://disfragancias.com/products/montblanc-starwalker
+https://disfragancias.com/products/louis-vuitton-pacific-chill?variant=47660058968371
+
+https://disfragancias.com/products/jimmy-choo-man-intense
+https://disfragancias.com/products/nautica-classic?pr_prod_strat=e5_desc&pr_rec_id=0e0d90d6f&pr_rec_pid=8828458303795&pr_ref_pid=8828458205491&pr_seq=uniform
+https://disfragancias.com/products/club-de-nuit-intense-man-edt?pr_prod_strat=jac&pr_rec_id=0e0d90d6f&pr_rec_pid=8826210156851&pr_ref_pid=8828458205491&pr_seq=uniform
+
+???
+https://lattafaoficialcol.mercadoshops.com.co/perfume-de-mujer-lattafa-yara-edp-100ml/p/MCO22398662#item_id=MCO2612353990&component=tabbed_carrousel&page_from=home&custom_categories=false&promotions=false
+https://www.perfumesbogota.com.co/products/lancome-la-nuit-tresor-leau-de-parfum-100ml-mujer
+-------
+
+    halloween man
+    invictus de paco rabanne
+       prada luna rossa black
+    212 vip black carolina herrera
+        azzaro the most wanted
+    acqua de gio - giorgio armani
+        acqua de gio profumo - giorgio armani
+    bleu de channel
+        mr burberry
+    dior sauvage
+        loewe 7 cobalt
+    1 million de paco rabanne
+        le male le parfum
+
+
+    Bvlgari Glacial Essence
+
+    perfect marc jacobs eau parfum
+
+    b ebel clasico
+    A la Folie
+
+buscar fresco citrico
+labanda?
+
+-------------------------------
+lociones
+x       arom
+x       nitro
+x       winner
+x       adrenaline urban
+v?  adrenaline adventure
+?   adrenaline yellow
+v   code noir(eau de perfum)
+v   magnat
+v   dorsay
+?   ohm
+
+
+https://www.udistrital.edu.co/programas_pregrado
+https://ingenieria.udistrital.edu.co/web/20sistemas.html
+https://esika.tiendabelcorp.com.co/set-perfume-de-hombre-dorsay-y-dorsay-inspire/p
+https://irisfragancias.com/producto/nautica-voyage/
+https://www.natura.com.co/p/eau-de-toilette-kaiak-oceano-masculino-100ml/111175co
+
+
+
+    </p>
+</body>
+</html>
+
+
+

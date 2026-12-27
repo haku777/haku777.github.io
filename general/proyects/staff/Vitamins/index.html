@@ -3,282 +3,293 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Listado de Vitaminas y Alimentos</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Guía Nutricional Completa</title>
     <style>
-        body{
-            background-color: #e1dbe7;
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Tahoma, Cambria, Arial;
-            color: #fff !important;
-            font-size: 17px;
+        :root {
+            --primary: #34008d;
+            --secondary: #6956ae;
+            --accent: #9a0082;
+            --bg: #e1dbe7;
+            --text-light: #ffffff;
+            --dark-sidebar: #240062;
         }
-        .container {
-            min-height: 100vh;
-            width: 100vw;
+
+        body {
+            background-color: var(--bg);
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Barra Lateral */
+        .sidebar {
+            width: 320px;
+            background-color: var(--dark-sidebar);
+            color: var(--text-light);
+            overflow-y: auto;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.3);
+        }
+
+        .sidebar h2 {
+            padding: 20px;
+            background: var(--primary);
+            margin: 0;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .category-label {
+            background: #4a3b8a;
+            padding: 10px 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: #d1c4e9;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar li {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .sidebar li:hover {
+            background-color: var(--accent);
+            padding-left: 28px;
+        }
+
+        /* Panel Principal */
+        .main-content {
+            flex-grow: 1;
+            padding: 40px;
+            overflow-y: auto;
             display: flex;
             justify-content: center;
-            align-content: center;
-            align-items: center;
         }
-        .align{
+
+        .info-card {
+            background-color: var(--secondary);
+            color: white;
             width: 100%;
-            display: flex;
-            justify-content: left;
-            padding: 10px;
-        }
-        .vitamin-list {
-            background-color: #34008d;
-            padding: 40px;
-            box-shadow: 0px 0px 7px #ddd;
+            max-width: 800px;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            height: fit-content;
         }
 
-        .vitamin-list h2 {
+        .info-card h2 {
             margin-top: 0;
+            font-size: 2rem;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 10px;
         }
 
-        .vitamin-list ul {
-            list-style-type: none;
-            padding: 0;
+        .description {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            border-left: 4px solid #fff;
         }
 
-        .vitamin-list ul li {
-            padding: 10px;
-            cursor: pointer;
-            transition-duration: .7s;
-            border-bottom: 1px solid #ddd;
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
         }
 
-        .vitamin-list ul li:hover {
-            background-color: #9a0082;
-        }
-
-
-        .food-list {
-            background-color: #6956ae;
-            width: 55%;
-            height: 70vh;
-            padding: 40px;
-            margin-left: 20px;
-            box-shadow: 0px 0px 7px #ddd;
-            overflow: hidden;
-            overflow-y: scroll;
-        }
-
-        .food-list> p{
-            background-color: #770077;
-            display: inline-block;
+        .food-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 15px;
+            border-radius: 8px;
             text-transform: capitalize;
-            padding: 7px;
-            margin: 1px;
-            border: 2px solid #000;
         }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="align">
-            
-            <div class="vitamin-list">
-                <h2>Vitaminas y Minerales</h2><br>
-                <ul>
-                    <li onclick="showFoods('A')">Vitamina A</li>
-                    <li onclick="showFoods('B')">Vitamina B</li>
-                    <li onclick="showFoods('C')">Vitamina C</li>
-                    <li onclick="showFoods('D')">Vitamina D</li>
-                    <li onclick="showFoods('E')">Vitamina E</li>
-                    <li onclick="showFoods('Calcio')">Calcio</li>
-                    <li onclick="showFoods('Hierro')">Hierro</li>
-                    <li onclick="showFoods('Magnesio')">Magnesio</li>
-                    <li onclick="showFoods('Potasio')">Potasio</li>
-                    <li onclick="showFoods('Zinc')">Zinc</li>
-                    <li onclick="showFoods('Colageno')">Colageno</li>
-                    <li onclick="showFoods('Globulos_rojos')">Globulos rojos</li>
-                    <li onclick="showFoods('Globulos_blancos')">Globulos blancos</li>
-                    <li onclick="showFoods('Medula_osea')">Medula osea</li>
-                    <li onclick="showFoods('frutos_secos')">frutos secos</li>
-                    <li onclick="showFoods('cebollaMorada')">-----Cebolla Morada</li>
-                </ul>
-            </div>
-            <div class="food-list" id="food-list">
-                <h2>Alimentos</h2><br>
-                <p>Selecciona una vitamina o mineral para ver los alimentos correspondientes.</p>
-            </div>
-            </div>
-    </div>
-    <script src="script.js"></script>
-</body>
-<script>
-    let frutos_secos = ['nueces de brasil','nueces pecan','nueces de macadamia', 'abellanas','pistachos','almendras','arandanos azules','arandanos rojos'];
-const foods = {
-    'A': ['Zanahorias', 'Espinacas', 'Batata', 'Pimientos'],
-    'B': ['B1 (Tiamina)    1. Germen de trigo 2. Semillas de girasol 3. Arroz integral 5. Legumbres (lentejas, fríjoles)B2 (Riboflavina)1. Hígado de res 2. Levadura nutricional 3. Almendras 4. Champiñones (cocidos) 5. Huevos B3 (Niacina)    1. Pechuga de pollo 2. Atún 3. Hígado de res 4. Cacahuates (maní) 5. Semillas de sésamo B5 (ÁcidoPantoténico)1. Hígado de pollo 2. Semillas de girasol 3. Champiñones 4. Aguacate 5. Brócoli B6 (Piridoxina) 1. Atún 2. Plátano 3. Salmón 4. Pechuga de pollo 5. Papas cocidas B7 (Biotina)    1. Yema de huevo 2. Hígado de res 3. Nueces 4. Soja 5. Semillas de girasol B9 (ÁcidoFólico)1. Hígado de res 2. Espinaca cocida 3. Garbanzos 4. Espárragos 5. Brócoli B12 (Cobalamina)1. Almejas 2. Hígado de res 3. Sardinas 4. Salmón 5. Huevos'],
-    'C': ['Naranjas', 'Fresas', 'Kiwi', 'Pimientos'],
-    'D': ['huevos','sardina','salmon','Pescado graso', 'Hígado', 'Queso', 'Yemas de huevo'],
-    'E': ['Aceites vegetales', 'Nueces', 'Semillas', 'Espinacas'],
-    'K': ['Col rizada', 'Espinacas', 'Brócoli', 'Coles de Bruselas'],
-    'Calcio': ['acelga','espinaca','col rizada','brocoli','leche de soya','higos','tofu' ,'almendras','leche', 'yogurt', 'queso duro', 'coco' ,'Leche', 'Queso', 'Yogur', 'Tofu', 'Almendras'],
-    'Hierro': ['Carne roja', 'Hígado', 'Espinacas', 'Lentejas', 'Frijoles'],
-    'Magnesio': ['Nueces', 'Semillas', 'Espinacas', 'Arroz integral', 'Aguacate'],
-    'Manganeso': ['arroz integral', 'nueces','piña','té','batata'],
-    'Potasio': ['Plátanos', 'Naranjas', 'Patatas', 'Tomates', 'Espinacas'],
-    'Zinc': ['Carne', 'Mariscos', 'Semillas de calabaza', 'Garbanzos', 'Cereales integrales'],
-    
-    'Colageno': ['Caldo de huesos(en ayunas mejor)','Gelatina natural sin azúcar','Pescado (con piel)','Claras de huevo','Carnes magras (res, pollo)','Patas de pollo o cerdo','Frutas cítricas(Vitamin c)','Pimientos rojos','Semillas y frutos secos','Té verde','Aguacate','Ajo','Tomates(chonto y rojo de jugo)'],
 
-    'Globulos_rojos': ['hemoglobina y otros componentes clave como el hierro, el ácido fólico, la vitamina B12 y el cobre','Carne roja (res, cerdo)','Hígado (de pollo o res)','Espinacas','Frijoles y lentejas','Pechuga de pollo','Pescado (atún, sardinas)','Almejas y mejillones','Verduras de hoja verde (col rizada, acelga)','Frutas cítricas (naranjas, pomelos)','Nueces y semillas','Aguacate'],
-    'Globulos_blancos': ['Cítricos (naranja, limón, toronja)','Yogurt natural o kefir','ajo','espinaca y acelga','zanahoria','pescado graso(salmon,atun)','nueces y almendras','semillas de calabaza y girasol','carne magra(pollo, pavo)','huevo','Brocoli','hongos(shitake,portobello)','jengibre'],
-    'Medula_osea': ['hierro', 'vitamina B12', 'ácido fólico', 'zinc'],
-    'frutos_secos': [frutos_secos],
-    'cebollaMorada':['Antioxidantes','antinflamatorio','mejora la circulacion','regula el azucar en sangre','previene el cancer','mejora la digestion','crecimiento capilar','Vitamina C, B6, manganeso, cromo']
+    <nav class="sidebar">
+        <h2>Nutrinfo</h2>
+        
+        <div class="category-label">VITAMINAS</div>
+        <ul>
+            <li onclick="showData('A')">Vitamina A</li>
+            <li onclick="showData('B')">Complejo B</li>
+            <li onclick="showData('C')">Vitamina C</li>
+            <li onclick="showData('D')">Vitamina D</li>
+            <li onclick="showData('E')">Vitamina E</li>
+            <li onclick="showData('K')">Vitamina K</li>
+        </ul>
+
+        <div class="category-label">MINERALES</div>
+        <ul>
+            <li onclick="showData('Calcio')">Calcio</li>
+            <li onclick="showData('Hierro')">Hierro</li>
+            <li onclick="showData('Magnesio')">Magnesio</li>
+            <li onclick="showData('Potasio')">Potasio</li>
+            <li onclick="showData('Zinc')">Zinc</li>
+            <li onclick="showData('Manganeso')">Manganeso</li>
+            <li onclick="showData('Selenio')">Selenio</li>
+        </ul>
+
+        <div class="category-label">SALUD Y ÓRGANOS</div>
+        <ul>
+            <li onclick="showData('Colageno')">Colágeno</li>
+            <li onclick="showData('G_Rojos')">Glóbulos Rojos</li>
+            <li onclick="showData('G_Blancos')">Glóbulos Blancos</li>
+            <li onclick="showData('Medula')">Médula Ósea</li>
+            <li onclick="showData('Cerebro')">Salud Cerebral</li>
+            <li onclick="showData('Cebolla')">Cebolla Morada</li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="info-card" id="content-box">
+            <h2>Selecciona un elemento</h2>
+            <p>Haz clic en la lista de la izquierda para ver los beneficios y alimentos recomendados.</p>
+        </div>
+    </main>
+
+<script>
+const nutritionData = {
+    'A': {
+        title: 'Vitamina A (Retinol)',
+        desc: 'Es vital para la visión (especialmente nocturna), el crecimiento de los tejidos y fortalece el sistema inmunológico.',
+        foods: ['Zanahorias', 'Espinacas', 'Batata', 'Pimientos', 'Hígado', 'Calabaza']
+    },
+    'B': {
+    title: 'Complejo Vitamínico B',
+    desc: 'Es un grupo de 8 vitaminas esenciales que ayudan al cuerpo a obtener energía de la comida y a mantener el sistema nervioso y el cerebro saludables.',
+    foods: [
+        '<strong>B1 (Tiamina):</strong> Energía y sistema nervioso. Convierte carbohidratos en combustible. (Germen de trigo, semillas de girasol, arroz integral, legumbres).',
+        '<strong>B2 (Riboflavina):</strong> Visión y regeneración de tejidos. Importante para el crecimiento celular. (Hígado de res, levadura nutricional, almendras, champiñones).',
+        '<strong>B3 (Niacina):</strong> Salud de la piel y digestión. Ayuda a eliminar toxinas y mejora la circulación. (Pechuga de pollo, atún, hígado de res, cacahuates).',
+        '<strong>B5 (Ácido Pantoténico):</strong> Producción de hormonas y colesterol. Clave para el metabolismo de grasas. (Hígado de pollo, semillas de girasol, aguacate, brócoli).',
+        '<strong>B6 (Piridoxina):</strong> Producción de anticuerpos. Mantiene la función neurológica y regula el azúcar. (Atún, plátano, salmón, pechuga de pollo, papas).',
+        '<strong>B7 (Biotina):</strong> Salud de cabello, piel y uñas. Metaboliza ácidos grasos. (Yema de huevo, hígado de res, nueces, soja, semillas de girasol).',
+        '<strong>B9 (Ácido Fólico):</strong> Crecimiento de tejidos y trabajo celular. Esencial para el ADN. (Hígado de res, espinaca cocida, garbanzos, espárragos, brócoli).',
+        '<strong>B12 (Cobalamina):</strong> Formación de glóbulos rojos. Mantiene sano el sistema nervioso central. (Almejas, hígado de res, sardinas, salmón, huevos).'
+    ]
+},
+    'C': {
+        title: 'Vitamina C (Ácido Ascórbico)',
+        desc: 'Poderoso antioxidante que ayuda a la cicatrización, absorción de hierro y defensa contra infecciones.',
+        foods: ['Naranjas', 'Kiwi', 'Fresas', 'Pimientos', 'Brócoli', 'Limón']
+    },
+    'D': {
+        title: 'Vitamina D',
+        desc: 'Permite la absorción de calcio en los huesos. Es fundamental para el sistema óseo y la función muscular.',
+        foods: ['Salmón', 'Sardinas', 'Yema de huevo', 'Hígado', 'Luz solar (Exposición moderada)']
+    },
+    'E': {
+        title: 'Vitamina E',
+        desc: 'Protege las células del cuerpo contra el daño de los radicales libres y mejora la salud cardiovascular.',
+        foods: ['Aceites vegetales', 'Almendras', 'Nueces', 'Semillas de girasol', 'Espinacas']
+    },
+    'K': {
+        title: 'Vitamina K',
+        desc: 'Es la encargada de la correcta coagulación de la sangre y ayuda a mantener los huesos sanos en la vejez.',
+        foods: ['Col rizada', 'Espinacas', 'Brócoli', 'Coles de Bruselas', 'Acelga']
+    },
+    'Calcio': {
+        title: 'Calcio',
+        desc: 'Mineral esencial para la formación y mantenimiento de huesos y dientes, además de la contracción muscular.',
+        foods: ['Leche', 'Yogur', 'Tofu', 'Almendras', 'Ajonjolí', 'Higos']
+    },
+    'Hierro': {
+        title: 'Hierro',
+        desc: 'Necesario para fabricar hemoglobina, la proteína que transporta el oxígeno a todo el cuerpo.',
+        foods: ['Carne roja', 'Lentejas', 'Frijoles', 'Espinacas', 'Hígado']
+    },
+    'Magnesio': {
+        title: 'Magnesio',
+        desc: 'Regula la función de los músculos y el sistema nervioso, los niveles de azúcar en sangre y la presión arterial.',
+        foods: ['Cacao puro', 'Aguacate', 'Nueces', 'Arroz integral', 'Semillas de calabaza']
+    },
+    'Potasio': {
+        title: 'Potasio',
+        desc: 'Ayuda a la función de los nervios, la contracción de los músculos y a que el ritmo cardíaco se mantenga constante.',
+        foods: ['Plátanos', 'Patatas', 'Tomates', 'Calabacín', 'Naranjas']
+    },
+    'Zinc': {
+        title: 'Zinc',
+        desc: 'Ayuda al sistema inmunitario a combatir bacterias y virus. Es necesario para el sentido del gusto y olfato.',
+        foods: ['Mariscos', 'Carnes magras', 'Semillas de calabaza', 'Garbanzos']
+    },
+    'Manganeso': {
+        title: 'Manganeso',
+        desc: 'Interviene en la formación de los huesos y en el metabolismo de aminoácidos y carbohidratos.',
+        foods: ['Arroz integral', 'Piña', 'Té', 'Batata', 'Frutos secos']
+    },
+    'Selenio': {
+        title: 'Selenio',
+        desc: 'Importante para la reproducción, la función de la glándula tiroidea y la protección contra infecciones.',
+        foods: ['Nueces de Brasil', 'Pescados', 'Avena', 'Huevo']
+    },
+    'Colageno': {
+        title: 'Colágeno',
+        desc: 'Proteína que da estructura a la piel, cartílagos y tendones. Mejora la elasticidad y previene arrugas.',
+        foods: ['Caldo de huesos', 'Gelatina', 'Pescado con piel', 'Claras de huevo', 'Ajo']
+    },
+    'G_Rojos': {
+        title: 'Glóbulos Rojos (Hemoglobina)',
+        desc: 'Células que transportan oxígeno. Requieren Hierro, B12 y Ácido Fólico para su producción.',
+        foods: ['Hígado', 'Carnes rojas', 'Remolacha', 'Espinacas', 'Lentejas']
+    },
+    'G_Blancos': {
+        title: 'Glóbulos Blancos (Defensas)',
+        desc: 'Células del sistema inmune que defienden al cuerpo de enfermedades. Se potencian con Zinc y Vitamina C.',
+        foods: ['Ajo', 'Jengibre', 'Yogur (Probióticos)', 'Cítricos', 'Hongos']
+    },
+    'Medula': {
+        title: 'Médula Ósea',
+        desc: 'Tejido donde se fabrican las células sanguíneas. Necesita nutrientes clave para mantenerse activa.',
+        foods: ['Huesos de res (tuétano)', 'Hierro', 'Ácido fólico', 'Zinc']
+    },
+    'Cerebro': {
+        title: 'Salud Cerebral',
+        desc: 'Nutrientes que mejoran la memoria, la concentración y previenen el deterioro cognitivo.',
+        foods: ['Arándanos', 'Nueces', 'Chocolate amargo', 'Cúrcuma', 'Pescado azul']
+    },
+    'Cebolla': {
+        title: 'Cebolla Morada',
+        desc: 'Rica en quercetina. Es antiinflamatoria, mejora la circulación y regula el azúcar en sangre.',
+        foods: ['Consumo crudo en ensaladas', 'Infusión para el cabello', 'Guisos']
+    }
 };
 
+function showData(key) {
+    const item = nutritionData[key];
+    const box = document.getElementById('content-box');
+    
+    let foodHtml = '';
+    item.foods.forEach(f => {
+        foodHtml += `<div class="food-item">${f}</div>`;
+    });
 
-function showFoods(nutrient) {
-    const foodListDiv = document.getElementById('food-list');
-    foodListDiv.innerHTML = `<h2>Alimentos ricos en ${nutrient}</h2>
-    <p>${foods[nutrient].map(food => `${food}`).join('</p><p>')}</p>`;
+    box.innerHTML = `
+        <h2>${item.title}</h2>
+        <div class="description">${item.desc}</div>
+        <h3>Alimentos Recomendados:</h3>
+        <div class="food-grid">${foodHtml}</div>
+    `;
 }
-showFoods('Calcio');
-
-/*
-huevos
-espinacas
-platano verde
-aguacate
-
-no comer:
-  los pinones
-  los anacardos
-
-frutos secos
-  ajonjoli
-
-1h minimo entre cada una
-
-aguacate
-
-mazorca
------------------------------------------------
-
-evitar
-    azucar
-    carne
-    leche
-    pan
-
-comer
-    miso japones
-    pezcado
-    agua
-    leche de avena
-
-desayuno
-    poco
-
----------------
-
-
-ojos
-
-omega 3
-vitamina c
-vitamina a
-vitamina e
-
-https://www.youtube.com/shorts/FFSY4T3iEuw
-
--------------------------------------------------
-cerebro
-    glucosa
-
-    arandanos
-    aguacate
-    nueces
-    almendras
-    legumbres
-    frutas
-    chocolate amargo
-
-    curcuma
-    azafran
-    jengibre
-
-    magnesio
-    verduras de hojas verdes(espinaca, acelgas, pepino de guiso, brocoli)
-    respirtacion
-    agua
-    dormir
-    ejercicio
-    kinua?
----------------
-tal vez?? / alimentos por dias
-    toronja/sandia/melon/fresa/mandarina
-    pina/papaya(c)
-    naranjas/ no jugo
-    zanahoria
-    cascaras de limon
-    pera
-    kiwi
-    guanabana
-    hojas de guanabana
-    asguaganda
-    vinagre de cidra de manzana
-evitar():
-    alcohol
-    cafe
-------------------------------------------
-magnesio
-    aguacate
-    nueces, almendras
-    chocolate negro cacao
-    legumbre
-        frijoles
-        garbanzos
-        lentejas
-        alberjas
-    tofu
-    semillas
-        calabaza
-        lino
-    cereales
-        trigo
-    pez
-        salmon
-        caballa
-    platanos
-    verduras
-        hoja verda
-            espinacas
-            acelgas
-            col rizada
-    abichuelas
-crema de verduras
-    ahuyama
-    espinacas
-    alberjas
-
-------------------------------------------
-Glucosa
-    jugos de verduras
-NO
-    sushi
-
-------------------------------------------
-otros
-    ajo
-    cebolla roja
-
-
---------------
-
-agua
-zanahoria
-almendras
-lumify
-
-*/
 </script>
+</body>
 </html>

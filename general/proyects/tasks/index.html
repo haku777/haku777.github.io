@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agenda · Tareas por horario</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark">⏱</span>
+        <div>
+          <h1>Agenda</h1>
+          <p id="today-label" class="subtitle"></p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-theme" class="btn-icon" title="Cambiar tema" aria-label="Cambiar tema claro/oscuro">🌙</button>
+        <button id="btn-open-form" class="btn-primary">+ Nueva tarea</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Formulario para agregar / editar tarea -->
+  <dialog id="task-dialog">
+    <form id="task-form" method="dialog">
+      <h2 id="form-title">Nueva tarea</h2>
+
+      <label class="field">
+        <span>Título</span>
+        <input type="text" id="f-title" required maxlength="80" placeholder="Ej: Llamar al cliente">
+      </label>
+
+      <label class="field checkbox-field">
+        <input type="checkbox" id="f-recurring">
+        <span>Se repite todos los días</span>
+      </label>
+
+      <label class="field" id="f-date-wrap">
+        <span>Día</span>
+        <select id="f-date" required></select>
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span>Hora inicio</span>
+          <input type="time" id="f-start" required>
+        </label>
+        <label class="field">
+          <span>Hora fin (opcional)</span>
+          <input type="time" id="f-end">
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Prioridad</span>
+        <select id="f-priority">
+          <option value="baja">Baja</option>
+          <option value="media" selected>Media</option>
+          <option value="alta">Alta</option>
+        </select>
+      </label>
+
+      <p id="f-error" class="form-error" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" id="btn-cancel" class="btn-ghost">Cancelar</button>
+        <button type="submit" id="btn-save" class="btn-primary">Guardar tarea</button>
+      </div>
+    </form>
+  </dialog>
+
+  <main class="layout-grid">
+    <div id="col-today" class="col-today"></div>
+    <div id="col-other" class="col-other"></div>
+  </main>
+
+  <section class="done-section">
+    <button id="toggle-done" class="done-toggle" aria-expanded="false">
+      <span>✓ Tareas finalizadas</span>
+      <span id="done-count" class="done-count">0</span>
+      <span class="chevron">▾</span>
+    </button>
+    <ul id="done-list" class="task-list done-list" hidden></ul>
+  </section>
+
+  <p class="storage-note">Los datos se guardan solo en este navegador (localStorage). Si limpias el caché o cambias de equipo, se perderán.</p>
+
+  <script src="app.js"></script>
+</body>
+</html>

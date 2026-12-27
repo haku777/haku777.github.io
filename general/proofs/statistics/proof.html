@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-size: 16px;
+            font-family: Cambria,Tahoma,Arial;
+        }
+        :root{
+	        --c1:#000000;
+            --c2:#ffffff;
+            --c3:#420077;
+            --c4:#ffffff25;
+            --c5:#e4e4e4;
+            --c6:#00ffff;
+            --c7:#ff0077;
+            --c8:#1e90ff;
+        }
+        body{
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+        main{
+            display: flex;
+            flex-direction: row;
+            background: var(--c1);
+        }
+        header{
+            background: var(--c3);
+            color: var(--c2);
+            height: 100vh;
+            width: 25vw;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+            & h1{
+                padding: 10px 0px;
+                font-size: 2.7em;
+            }
+            & nav{
+                padding: 10vh 0 0 2vw;
+                width: 100%;
+                & ul{
+                    width: 95%;
+                    & li{
+                        list-style: none;
+                        width: 100%;
+                        padding: 10px;
+                        font-size: 1.7em;
+                        &:hover{
+                            background: var(--c4);
+                        }
+                    }
+                }
+            }
+        }
+
+        .wrapper{
+            background: var(--c5);
+            width: 100%;
+            & .menu{
+                background: var(--c2);
+                display: flex;
+                justify-content: flex-end;
+                gap: 20px;
+                line-height: 72px; /*remind this*/
+                & a{
+                    text-decoration: none;
+                    padding: 0 7px;
+                    color: var(--c3);
+                    font-size: 1.7em;
+                }
+            }
+            & .tittle{
+                width: 92%;
+                margin: auto;
+                display: flex;
+                flex-flow: center;
+                line-height: 142px;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                & h2{
+                    font-size: 42px;
+                }
+                & button{
+                    background: var(--c3);
+                    border-radius: 4.2px;
+                    width: 10vw;
+                    height: 42px;
+                    color: var(--c2);
+                    border: none;
+                }
+            }
+            & .skills{
+                width: 92%;
+                margin: auto;
+                height: 200px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                & .skill{
+                    background: var(--c2);
+                    border-radius: 4.2px;
+                    padding: 0 0 0 42px;
+                    width: 242px;
+                    height: 142px;
+                    display: flex;
+                    justify-content: center;
+                    align-content: center;
+                    flex-direction: column;
+                }
+                & p{
+                    font-size: 1.42em;
+                }
+                & p:nth-child(2){
+                    font-size: 2.7em;
+                }
+            }
+            & .grid{
+                width: 92%;
+                margin: auto;
+                margin-top: 42px;
+                display: flex;
+                flex-direction: column;
+                & h2{
+                    font-size: 2em;
+                    padding: 10px;
+                    margin: 20px 0;
+                }
+                & table{
+                    background: var(--c2);
+                    border-radius: 4.2px;
+                    padding: 4px;
+                    & td{
+                        font-size: 2em;
+                        border: 1px dotted var(--c3);
+                        color: var(--c8);
+                    }
+                }
+            }
+
+
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>&#014242 Statistics</h1>
+            <nav>
+                <ul>
+                    <li>&#011242 Home</li>
+                    <li>&#011242 Services</li>
+                    <li>&#011242 Statistics</li>
+                    <li>&#011242 help</li>
+                    <li>&#011242 contact</li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="wrapper">
+            <div class="menu">
+                <a href="/">&#9875</a>
+                <a href="/">&#127760</a>
+                <a href="/">&#127990</a>
+            </div>
+
+            <div class="tittle">
+                <h2>DashBoard</h2>
+                <button>Add new one</button>
+            </div>
+
+            <div class="skills">
+                <div class="skill">
+                    <p>New Clients</p>
+                    <p>17</p>
+                    <p>Active</p>
+                </div>
+
+                <div class="skill">
+                    <p>Services</p>
+                    <p>34</p>
+                    <p>Active</p>
+                </div>
+                
+                <div class="skill">
+                    <p>Proyects</p>
+                    <p>42</p>
+                    <p>solved</p>
+                </div>
+            </div>
+            
+            <div class="grid">
+                <h2>Tittle Grid</h2>
+                <table>
+                    <tr>
+                        <td>Name</td>
+                        <td>Code</td>
+                        <td>Service</td>
+                        <td>Date</td>
+                        <td>Edit</td>
+                        <td>Delete</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span lang="zh">美</span>  <!-- versión china -->
+                        </td>
+                        <td>
+                            <span lang="ja">美</span>  <!-- versión japonesa -->
+                        </td>
+                        <!-- <td>hanzi (chino), kanji (japonés) y hanja (coreano)</td> -->
+                    </tr>
+                    <tr>
+                        <td>&nbsp; </td>
+                        <td>&#160;</td>
+                        <td>&#8194;</td>
+                        <td>&#8195;</td>
+                        <td>&copy; </td>
+                        <td>&amp; </td>
+                        <td>&lt; </td>
+                    </tr>
+                    <tr>
+                        <td>&gt; </td>
+                        <td>&euro; </td>
+                        <td>&alpha;</td>
+                        <td>&hearts;</td>
+                        <td>&apos;</td>
+                        <td>&#8196;</td>
+                        <td>&#8205;</td>
+                    </tr>
+                    <tr>
+                        <td>&#11452;</td>
+                        <td>&#x2CBC;</td>
+                        <td>&#128197;</td>
+                        <td>&#127990;</td>
+                        <td>&#129527;</td>
+                        <td>&#9989;</td>
+                    </tr>
+                    <tr>
+                        <td>&#10060;</td>
+                        <td>&#10133;</td>
+                        <td>&#10134;</td>
+                        <td>&#199242;</td>
+                        <td>&#10242;</td>
+                        <td>&#12353;</td>
+
+                    </tr>
+                    <tr>
+                        <td>&#9961;</td>
+                        <td>&#11452;</td>
+                        <td>&#10996;</td>
+                        <td>&#42262;</td>
+                        <td>&#69716;</td>
+                    </tr>
+                    <tr>
+                        <td>&#73788;</td>
+                        <td>&#68181;</td>
+                        <td>&#960;</td>
+                        <td>&#42262;</td>
+                        <td>&#128279;</td>
+                        <td>&#11088;</td>
+                        <td>&#127917;</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glosario de Patologías y Términos Médicos</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --bg: #f4f7f6;
+            --card-bg: #ffffff;
+            --text: #333;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 3px solid var(--accent);
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: var(--primary);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .term-grid {
+            display: grid;
+            gap: 15px;
+        }
+        .term-card {
+            background: var(--card-bg);
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+        .term-card:hover {
+            transform: translateX(5px);
+            border-left: 5px solid var(--accent);
+        }
+        .term-name {
+            flex: 0 0 250px;
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 1.1rem;
+            border-right: 2px solid #eee;
+            margin-right: 20px;
+        }
+        .term-desc {
+            flex: 1;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        .category-tag {
+            font-size: 0.7rem;
+            background: #eee;
+            padding: 2px 8px;
+            border-radius: 10px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: inline-block;
+        }
+        @media (max-width: 600px) {
+            .term-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .term-name {
+                border-right: none;
+                margin-right: 0;
+                margin-bottom: 5px;
+                flex: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Glosario Médico</h1>
+            <p>Resumen rápido de patologías y conceptos</p>
+        </header>
+
+        <div class="term-grid">
+            <div class="term-card">
+                <div class="term-name">Enfermedad de Huntington</div>
+                <div class="term-desc">Hereditaria, malformación cromosoma 4. Falla neurológica progresiva, sin cura actual.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Enfermedad de Wilson</div>
+                <div class="term-desc">Hereditaria (gen 7p). Acumulación excesiva de cobre en tejidos; presencia de anillos de Kayser-Fleischer en los ojos.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Hemocromatosis</div>
+                <div class="term-desc">Trastorno por exceso de hierro en el cuerpo (aunque suele confundirse con falta, es acumulación tóxica).</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Vitamina K</div>
+                <div class="term-desc">Su deficiencia provoca problemas de coagulación y sangrados excesivos.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Trombosis</div>
+                <div class="term-desc">Formación de un coágulo en el interior de un vaso sanguíneo.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Adelgazamiento</div>
+                <div class="term-desc">Pérdida de masa corporal; puede ser síntoma de enfermedades metabólicas o sistémicas.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Proteína S</div>
+                <div class="term-desc">Anticoagulante natural del cuerpo. Su falta aumenta el riesgo de trombos.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Haloperidol</div>
+                <div class="term-desc">Antipsicótico. Se usa para control de agitación o pacientes que no cooperan por delirio.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Ampicilina</div>
+                <div class="term-desc">Antibiótico derivado de la penicilina para tratar infecciones bacterianas.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Escorbuto</div>
+                <div class="term-desc">Enfermedad causada por falta grave de Vitamina C (sangrado de encías, debilidad).</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Cirrosis</div>
+                <div class="term-desc">Daño crónico e irreversible del hígado (cicatrización) que causa falla hepática.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Edema</div>
+                <div class="term-desc">Hinchazón causada por el exceso de líquido atrapado en los tejidos del cuerpo.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Opiáceos</div>
+                <div class="term-desc">Medicamentos potentes para el dolor (ej. morfina) con alto riesgo de dependencia.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Esteroides / Prednisona</div>
+                <div class="term-desc">Antiinflamatorios potentes usados en alergias, asma y enfermedades autoinmunes.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Vasculitis</div>
+                <div class="term-desc">Inflamación de los vasos sanguíneos que restringe el flujo de sangre.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Psitacosis</div>
+                <div class="term-desc">Enfermedad infecciosa transmitida a los humanos por aves (loros, pericos).</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Cardiomiopatía</div>
+                <div class="term-desc">Enfermedad del músculo cardíaco que dificulta el bombeo de sangre.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Pancreatitis</div>
+                <div class="term-desc">Inflamación del páncreas; puede ser aguda (repentina) o crónica.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Arteroesclerosis</div>
+                <div class="term-desc">Acumulación de grasas y colesterol en las paredes de las arterias (placa).</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Vitamina A</div>
+                <div class="term-desc">Esencial para la visión y piel. Se almacena en el hígado.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Vitamina E</div>
+                <div class="term-desc">Antioxidante que protege las células del daño; importante para el sistema inmune.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Zinc</div>
+                <div class="term-desc">Mineral clave para la cicatrización, defensa inmunológica y crecimiento.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Cobre</div>
+                <div class="term-desc">Mineral esencial para producir glóbulos rojos y mantener nervios sanos.</div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-name">Corticosteroides</div>
+                <div class="term-desc">Hormonas producidas por el cuerpo o sintéticas para reducir inflamación y respuesta inmune.</div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

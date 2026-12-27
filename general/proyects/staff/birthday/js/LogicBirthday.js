@@ -38,7 +38,7 @@
                 user = {
                     id: 3,
                     name: "NELSA",
-                    year: 1977,
+                    year: 1976,
                     month: 6,
                     day: 16,
                     blood : "O+"
@@ -49,9 +49,29 @@
                     id: 4,
                     name: "JORGE",
                     year: 1974,
-                    month: 3,
-                    day: 33,
-                    blood : "ask"
+                    month: 5,
+                    day: 16,
+                    blood : "O+"
+                };
+            break;
+            case 5:
+                user = {
+                    id: 5,
+                    name: "H",
+                    year: 1972,
+                    month: 5,
+                    day: 5,
+                    blood : "A+"
+                };
+            break;
+            case 6:
+                user = {
+                    id: 6,
+                    name: "GrandMother",
+                    year: 1942,
+                    month: 5,
+                    day: 22,
+                    blood : "Ask"
                 };
             break;
             default:
