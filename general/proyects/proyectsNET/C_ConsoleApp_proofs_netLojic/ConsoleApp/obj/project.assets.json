@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "G:\\Archivos\\HAKU777\\haku777.github.io\\general\\proyects\\proyectsNET\\C_ConsoleApp_proofs\\ConsoleApp\\ConsoleApp.csproj",
+      "projectUniqueName": "G:\\Archivos\\HAKU777\\haku777.github.io\\general\\proyects\\proyectsNET\\C_ConsoleApp_proofs_netLojic\\ConsoleApp\\ConsoleApp.csproj",
       "projectName": "ConsoleApp",
-      "projectPath": "G:\\Archivos\\HAKU777\\haku777.github.io\\general\\proyects\\proyectsNET\\C_ConsoleApp_proofs\\ConsoleApp\\ConsoleApp.csproj",
+      "projectPath": "G:\\Archivos\\HAKU777\\haku777.github.io\\general\\proyects\\proyectsNET\\C_ConsoleApp_proofs_netLojic\\ConsoleApp\\ConsoleApp.csproj",
       "packagesPath": "C:\\Users\\jimmy\\.nuget\\packages\\",
-      "outputPath": "G:\\Archivos\\HAKU777\\haku777.github.io\\general\\proyects\\proyectsNET\\C_ConsoleApp_proofs\\ConsoleApp\\obj\\",
+      "outputPath": "G:\\Archivos\\HAKU777\\haku777.github.io\\general\\proyects\\proyectsNET\\C_ConsoleApp_proofs_netLojic\\ConsoleApp\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

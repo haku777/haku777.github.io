@@ -1,9 +1,9 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "G:\\Archivos\\HAKU777\\haku777.github.io\\general\\proyects\\proyectsNET\\C_ConsoleApp_proofs\\",
+  "WorkspaceRootPath": "G:\\Archivos\\HAKU777\\haku777.github.io\\general\\proyects\\proyectsNET\\C_ConsoleApp_proofs_netLojic\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{0B2F7245-F589-4545-8CEB-8A66FA0518CD}|ConsoleApp\\ConsoleApp.csproj|g:\\archivos\\haku777\\haku777.github.io\\general\\proyects\\proyectsnet\\c_consoleapp_proofs\\consoleapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{0B2F7245-F589-4545-8CEB-8A66FA0518CD}|ConsoleApp\\ConsoleApp.csproj|g:\\archivos\\haku777\\haku777.github.io\\general\\proyects\\proyectsnet\\c_consoleapp_proofs_netlojic\\consoleapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0B2F7245-F589-4545-8CEB-8A66FA0518CD}|ConsoleApp\\ConsoleApp.csproj|solutionrelative:consoleapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -96,11 +96,11 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Program.cs",
-              "DocumentMoniker": "G:\\Archivos\\HAKU777\\haku777.github.io\\general\\proyects\\proyectsNET\\C_ConsoleApp_proofs\\ConsoleApp\\Program.cs",
+              "DocumentMoniker": "G:\\Archivos\\HAKU777\\haku777.github.io\\general\\proyects\\proyectsNET\\C_ConsoleApp_proofs_netLojic\\ConsoleApp\\Program.cs",
               "RelativeDocumentMoniker": "ConsoleApp\\Program.cs",
-              "ToolTip": "G:\\Archivos\\HAKU777\\haku777.github.io\\general\\proyects\\proyectsNET\\C_ConsoleApp_proofs\\ConsoleApp\\Program.cs",
+              "ToolTip": "G:\\Archivos\\HAKU777\\haku777.github.io\\general\\proyects\\proyectsNET\\C_ConsoleApp_proofs_netLojic\\ConsoleApp\\Program.cs",
               "RelativeToolTip": "ConsoleApp\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAqAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-05T14:20:52.97Z",
               "EditorCaption": ""
